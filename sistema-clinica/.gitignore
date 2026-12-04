@@ -1,5 +1,5 @@
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,16 +7,40 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencias y compilación
+node_modules/
+dist/
+dist-ssr/
 *.local
 
-# Editor directories and files
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# ATLAS - Certificados y credenciales
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+backend-dte/empresas.json
+**/credentials.json
+**/secrets.json
+
+# Respaldos y archivos temporales
+*.bak
+*.zip
+*.backup
+*.tmp
+supabase/.temp/
+
+# Editores
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj

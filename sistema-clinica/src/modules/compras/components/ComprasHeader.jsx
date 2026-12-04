@@ -1,0 +1,7 @@
+import {useState,useEffect,useRef} from 'react';
+const groups=[{label:'Compras',items:[['pedidos','Solicitudes / Pedidos de compra'],['facturas-proveedor','Facturas de proveedor']]},{label:'Operaciones',items:[['cuentas-por-pagar','Cuentas por pagar'],['pagos-salientes','Pagos salientes'],['retenciones','Comprobantes de retención']]},{label:'Configuración',items:[['listas-precios','Listas de precios'],['terminos-pago','Términos de pago']]}];
+export default function ComprasHeader({activeView,onChange}){
+ const[open,setOpen]=useState(null),root=useRef(null);
+ useEffect(()=>{const close=e=>{if(!root.current?.contains(e.target))setOpen(null);},key=e=>{if(e.key==='Escape')setOpen(null);};document.addEventListener('pointerdown',close);document.addEventListener('keydown',key);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',key);};},[]);
+ return <nav ref={root} className="ac091-nav" aria-label="Menú de compras">{groups.map(g=><div key={g.label}><button type="button" aria-expanded={open===g.label} onClick={()=>setOpen(open===g.label?null:g.label)}>{g.label} <span aria-hidden="true">⌄</span></button>{open===g.label&&<div className="ac091-nav-menu">{g.items.map(([id,label])=><button key={id} type="button" aria-current={activeView===id?'page':undefined} onClick={()=>{setOpen(null);onChange(id);}}>{label}</button>)}</div>}</div>)}</nav>;
+}

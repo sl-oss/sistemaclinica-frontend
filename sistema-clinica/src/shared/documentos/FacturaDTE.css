@@ -1,0 +1,106 @@
+/* Factura DTE · versión clara. Usa las variables de atlas-theme.css si existen. */
+.dte {
+  --ink: var(--atlas-ink, #052E2B);
+  --pri: var(--atlas-primary, #047857);
+  --acc: var(--atlas-accent, #F59E0B);
+  --tint: var(--atlas-primary-soft, #D1FAE5);
+  --line: var(--atlas-border, #E2E8F0);
+  --mut: var(--atlas-text-muted, #475569);
+  --tx: var(--atlas-text, #0F172A);
+  --zeb: #F0FBF6;
+
+  width: 8.5in; min-height: 11in; margin: 0 auto; background: #fff; color: var(--tx);
+  box-sizing: border-box; padding: 0 0.5in 0.55in; position: relative; font-size: 11.5px; line-height: 1.35;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.dte * { box-sizing: border-box; }
+.dte p, .dte h1, .dte h2, .dte h3, .dte dl, .dte dd { margin: 0; }
+
+/* Encabezado claro */
+.dte-head { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 28px 0 22px; margin: 0 -0.5in; padding-left: 0.5in; padding-right: 0.5in; }
+.dte-logo { width: 60px; height: 60px; border-radius: 14px; background: var(--tint); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--pri); font-weight: 700; font-size: 11px; }
+.dte-logo img { width: 100%; height: 100%; object-fit: contain; }
+.dte-company h1 { font-size: 20px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.dte-company p { font-size: 11.5px; color: var(--tx); }
+.dte-company .dte-sub, .dte-title .dte-sub { color: var(--pri); }
+.dte-title { text-align: right; }
+.dte-title h2 { font-size: 34px; font-weight: 800; color: var(--pri); letter-spacing: -0.02em; line-height: 1; }
+.dte-title i { display: block; width: 56px; height: 4px; border-radius: 2px; background: var(--acc); margin: 8px 0 8px auto; }
+.dte-title p { font-size: 11px; }
+.dte-stripe { height: 6px; margin: 0 -0.5in 16px; background: var(--pri); }
+.dte-stripe span { display: block; width: 90px; height: 6px; background: var(--acc); }
+
+.dte-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+
+/* Control */
+.dte-control { display: grid; grid-template-columns: 1fr 140px; padding: 14px 0 14px 18px; }
+.dte-control dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.dte dt { font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mut); }
+.dte-control dd { font-weight: 700; font-size: 12px; margin-top: 2px; }
+.dte .mono { font-family: "Courier New", ui-monospace, monospace; font-size: 11px; word-break: break-all; }
+.dte-qr { border-left: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.dte-qr small { font-size: 9.5px; font-weight: 700; color: var(--pri); }
+
+/* Emisor / Receptor */
+.dte-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.dte-party { overflow: hidden; }
+.dte-party h3 { background: var(--tint); color: var(--pri); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 7px 14px; display: flex; align-items: center; gap: 8px; }
+.dte-party h3 i { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+.dte-party dl { padding: 8px 14px 10px; }
+.dte-party dl div { display: grid; grid-template-columns: 62px 1fr; gap: 6px; padding: 2px 0; }
+.dte-party dd { font-size: 11px; }
+.dte-party dt { font-size: 9px; padding-top: 2px; }
+
+/* Tabla */
+.dte-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 14px; }
+.dte-table thead th { background: var(--ink); color: #fff; font-size: 10px; font-weight: 700; padding: 9px 8px; text-align: right; }
+.dte-table thead th:first-child { border-radius: 10px 0 0 10px; }
+.dte-table thead th:last-child { border-radius: 0 10px 10px 0; }
+.dte-table td { padding: 8px; text-align: right; font-size: 11.5px; border-bottom: 1px solid var(--line); }
+.dte-table tbody tr:nth-child(odd) td { background: var(--zeb); }
+.dte-table .c { text-align: center; width: 6%; }
+.dte-table .l { text-align: left; }
+.dte-table th.l { width: 36%; }
+
+/* Totales */
+.dte-bottom { display: grid; grid-template-columns: 1fr 3.3in; gap: 16px; margin-top: 18px; align-items: start; }
+.dte-left { display: grid; gap: 12px; }
+.dte-letras, .dte-cond { padding: 12px 16px; position: relative; }
+.dte-letras::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; background: var(--acc); }
+.dte-card small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mut); }
+.dte-letras b, .dte-cond b { display: block; font-size: 13px; margin-top: 4px; }
+.dte-cond p { margin-top: 8px; font-size: 11px; display: flex; gap: 8px; align-items: baseline; }
+.dte-totals { padding: 10px 16px; }
+.dte-line { display: flex; justify-content: space-between; padding: 3px 0; color: var(--mut); }
+.dte-line b { color: var(--tx); }
+.dte-line.strong { color: var(--tx); font-weight: 700; }
+.dte-pay { margin-top: 10px; background: var(--pri); color: #fff; border-radius: 14px; padding: 12px 16px 12px 22px; display: flex; align-items: center; justify-content: space-between; position: relative; }
+.dte-pay::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 5px; background: var(--acc); }
+.dte-pay small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--tint); }
+.dte-pay strong { font-size: 30px; letter-spacing: -0.02em; }
+
+/* Pie */
+.dte-foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.4in; border-top: 1px solid var(--line); padding-top: 8px; font-size: 10px; color: var(--mut); }
+
+@page { size: letter; margin: 0; }
+@media print { body { margin: 0; } .dte { box-shadow: none; } }
+/* Documento adaptable y multipágina: sin altura fija ni pie superpuesto. */
+.dte{height:auto!important;min-height:0!important;max-width:8.5in;width:100%!important;box-sizing:border-box;font-family:Arial,sans-serif}.dte *{box-sizing:border-box}.dte h1,.dte h2,.dte h3,.dte p,.dte dl,.dte dd{margin:0}.dte-foot{position:static!important;margin-top:24px;padding-top:10px}.dte-title h2{overflow-wrap:anywhere}.dte-control dl{min-width:0}.dte dd{overflow-wrap:anywhere}.dte-table{table-layout:fixed}.dte-table th,.dte-table td{overflow-wrap:anywhere}.dte-table th.l{width:26%}.dte-table td{font-size:10px}.dte-warning{margin:10px 0!important;padding:8px;background:#fffbeb;color:#92400e;font-size:11px}.dte-note{margin-top:14px;padding:12px}.dte-note p{white-space:pre-wrap}.dte-table thead{display:table-header-group}.dte-table tr{break-inside:avoid}.dte-bottom,.dte-parties{break-inside:avoid}.dte-title{min-width:150px}.dte-pay strong{font-size:25px}.dte-control .dte-no-qr{padding:12px;text-align:center;color:#64748b;font-size:10px}
+@page{size:letter;margin:10mm}@media print{.dte{padding:0!important;width:100%!important;min-height:0!important;border:0;box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.dte-foot{break-inside:avoid}}
+
+/* Impresión: mismo ancho, márgenes y colores que la vista previa. */
+@page{size:letter;margin:0}
+@media print{html,body{margin:0;padding:0;background:#fff}.dte{width:8.5in!important;max-width:none!important;padding:0 .5in .55in!important;margin:0!important}.dte-head{break-inside:avoid}.dte-foot{break-inside:avoid}}
+
+/* Marca de Atlas y logo de la empresa independientes. */
+.dte-logo{background:transparent;border-radius:8px;width:70px;height:70px}.dte-logo img{width:100%;height:100%;object-fit:contain}
+.dte-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-left:0;margin-right:0;padding-bottom:22px}.dte-foot>p{max-width:540px;line-height:1.45}.dte-atlas-brand{display:flex;align-items:center;gap:8px;flex-shrink:0;color:#052E2B;white-space:nowrap;font-size:13px}.dte-atlas-brand svg{flex-shrink:0}.dte-footer-stripe{height:10px;margin:0 -.5in -.55in;background:#047857}.dte-footer-stripe span{display:block;width:15%;height:10px;background:#F59E0B}
+
+/* El pie se reserva por página en Puppeteer: sin flex ni altura carta forzada. */
+.dte{display:block!important;height:auto!important;min-height:0!important}
+.dte-page-footer{break-inside:avoid}
+@media print{
+ @page{size:letter;margin:0 0 95px}
+ .dte{display:block!important;min-height:0!important;padding-bottom:0!important}
+ .dte>.dte-page-footer{display:none!important}
+}

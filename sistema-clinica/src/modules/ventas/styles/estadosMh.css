@@ -1,0 +1,4 @@
+.atlas-mh-state{display:inline-flex;padding:5px 9px;border-radius:7px;background:#eef4f1;color:#052e2b;font-size:12px;line-height:1.4;font-weight:600}
+.atlas-sale-page .atlas-sale-state[data-mh=invalidada],.atlas-sale-page .atlas-sale-state[data-mh=rechazado],.atlas-mh-state[data-mh=invalidada],.atlas-mh-state[data-mh=rechazado]{background:#fff1f2;color:#be123c!important}
+.atlas-sale-page .atlas-sale-state[data-mh=incierto],.atlas-sale-page .atlas-sale-state[data-mh=enviando],.atlas-sale-page .atlas-sale-state[data-mh=error_previo],.atlas-mh-state[data-mh=incierto],.atlas-mh-state[data-mh=enviando],.atlas-mh-state[data-mh=error_previo]{background:#fff5df;color:#97630d!important}
+.atlas-mh-state[data-mh=aceptado]{background:#d1fae5;color:#047857}

@@ -1,0 +1,6 @@
+import {useEffect,useRef,useState} from 'react';
+export default function Exportar094({acciones=[],disabled=false}){
+ const[open,setOpen]=useState(false),root=useRef(null);
+ useEffect(()=>{const close=e=>{if(e.key==='Escape'||(e.type==='pointerdown'&&!root.current?.contains(e.target)))setOpen(false);};document.addEventListener('pointerdown',close);document.addEventListener('keydown',close);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',close);};},[]);
+ return <div className="ac094-export" ref={root}><button type="button" className="ap-button ap-button-secondary" aria-label="Guardar / exportar" title="Guardar o exportar" disabled={disabled} aria-expanded={open} aria-haspopup="menu" onClick={()=>setOpen(v=>!v)}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8"/></svg><span>Guardar</span><span aria-hidden="true">⌄</span></button>{open&&!disabled&&<div role="menu" aria-label="Formatos de exportación">{acciones.map(a=><button key={a.label} type="button" role="menuitem" onClick={()=>{setOpen(false);a.onClick();}}>{a.label}</button>)}</div>}</div>;
+}

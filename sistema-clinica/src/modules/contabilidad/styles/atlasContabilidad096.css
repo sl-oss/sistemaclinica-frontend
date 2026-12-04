@@ -1,0 +1,46 @@
+/* ATLAS 0.9.6 · Contabilidad. Scoped UI; no changes to accounting or tax logic. */
+.atlas-contabilidad096{--atc-ink:#052e2b;--atc-primary:#047857;--atc-line:#d5e3db;--atc-muted:#647a6e;min-width:0;max-width:100%;isolation:isolate}
+.atlas-contabilidad096 .atc-nav{position:relative;z-index:30;display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:44px;padding:5px 10px;background:#fff;border:1px solid var(--atc-line);border-radius:10px}
+.atlas-contabilidad096 .atc-nav-group{position:relative;min-width:0}
+.atlas-contabilidad096 .atc-nav-trigger{display:flex;align-items:center;gap:10px;min-height:32px;padding:6px 12px;border:0;background:transparent;border-radius:7px;font-size:12px;font-weight:500;color:#315748;cursor:pointer}
+.atlas-contabilidad096 .atc-chevron{font-size:13px;color:#638475}
+.atlas-contabilidad096 .atc-nav-trigger:hover,.atlas-contabilidad096 .atc-nav-trigger[aria-expanded=true],.atlas-contabilidad096 .atc-nav-trigger.atc-current{background:#e8f6ed;color:#047857}
+.atlas-contabilidad096 .atc-nav-menu{position:absolute;left:0;top:calc(100% + 5px);min-width:220px;max-width:calc(100vw - 32px);padding:5px;background:#fff;border:1px solid var(--atc-line);border-radius:9px;box-shadow:0 12px 30px #052e2b25;z-index:31}
+.atlas-contabilidad096 .atc-nav-item{display:block;width:100%;text-align:left;padding:9px 11px;color:#315748;background:transparent;border-radius:6px;font-size:12px;line-height:1.5}
+.atlas-contabilidad096 .atc-nav-item:hover,.atlas-contabilidad096 .atc-nav-item.atc-current{background:#e8f6ed;color:#047857}
+.atlas-contabilidad096 .atc-page-header,.atlas-contabilidad096 .atc-shared-list>div>section:first-child{background:linear-gradient(110deg,#f0faf5,#fff);border-color:var(--atc-line);border-radius:12px;padding:14px 16px;box-shadow:none}
+.atlas-contabilidad096 :is(.atc-page-header,.atc-shared-list) h1{font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.025em;color:var(--atc-ink)}
+.atlas-contabilidad096 .atc-ledger,.atlas-contabilidad096 .atc-shared-list>div>section{border-color:var(--atc-line);border-radius:12px;box-shadow:none;min-width:0}
+.atlas-contabilidad096 :is(.atc-ledger,.atc-shared-list) table th{background:#eaf4ee;color:#476b59;font-size:10px;letter-spacing:.04em;text-transform:uppercase;font-weight:650;border-color:var(--atc-line)}
+.atlas-contabilidad096 :is(.atc-ledger,.atc-shared-list) table td{border-color:#edf2ef;font-variant-numeric:tabular-nums}
+.atlas-contabilidad096 :is(.atc-ledger,.atc-shared-list) table tbody tr:hover td{background:#f6fbf8}
+.atlas-contabilidad096 .overflow-x-auto{max-width:100%;scrollbar-color:#b8d5c5 #f0f7f2}
+.atlas-contabilidad096 :is(button,a)[class~="bg-slate-950"]{background:#047857;color:white;border-radius:8px}
+.atlas-contabilidad096 :is(button,a)[class~="bg-slate-950"]:hover:not(:disabled){background:#065f46}
+.atlas-contabilidad096 :is(input,select,textarea)[class~="border-slate-200"],.atlas-contabilidad096 :is(input,select,textarea)[class~="border-slate-300"]{border-color:#cbdcd1;border-radius:7px}
+.atlas-contabilidad096 :is(input,select,textarea)[class~="focus:border-cyan-500"]:focus,.atlas-contabilidad096 [class~="focus-within:border-cyan-500"]:focus-within{border-color:#047857}
+.atlas-contabilidad096 :is(button,a,input,select,textarea):focus-visible{outline:2px solid #78b99b;outline-offset:2px}
+.atlas-contabilidad096 input:is([type=checkbox],[type=radio]){accent-color:#047857}
+/* Partidas 095 remains intact; keep its dropdown layer below the main nav. */
+.atlas-contabilidad096 .atlas-partidas .ap-header{z-index:20}
+.atlas-contabilidad096 .atlas-partidas{gap:12px}
+.atlas-contabilidad096 .atc-page-header [class~="border-b-2"],.atlas-contabilidad096 .atc-shared-list [class~="border-b-2"]{border-bottom-color:#cbdcd1}
+.atlas-contabilidad096 .atc-shared-list [class~="min-w-[300px]"]{min-width:min(300px,100%)}
+@media(max-width:760px){.atlas-contabilidad096 .atc-nav{gap:2px;padding:5px}.atlas-contabilidad096 .atc-nav-trigger{padding:6px 8px;gap:5px;font-size:11px}.atlas-contabilidad096 .atc-nav-group:last-child .atc-nav-menu{left:auto;right:0}.atlas-contabilidad096 .atc-page-header,.atlas-contabilidad096 .atc-shared-list>div>section:first-child{padding:12px}.atlas-contabilidad096 :is(.atc-page-header,.atc-shared-list) h1{font-size:19px}.atlas-contabilidad096 .atc-page-header [class~="min-w-[300px]"]{min-width:min(300px,100%)}}
+
+.atlas-contabilidad096 [class~="bg-cyan-50"]{background-color:#e8f6ed}
+.atlas-contabilidad096 [class~="bg-cyan-100"]{background-color:#d1fae5}
+.atlas-contabilidad096 [class~="bg-cyan-500"]{background-color:#047857}
+.atlas-contabilidad096 [class~="bg-cyan-600"]{background-color:#047857}
+.atlas-contabilidad096 [class~="text-cyan-500"]{color:#047857}
+.atlas-contabilidad096 [class~="text-cyan-600"]{color:#047857}
+.atlas-contabilidad096 [class~="text-cyan-700"]{color:#047857}
+.atlas-contabilidad096 [class~="text-cyan-800"]{color:#065f46}
+.atlas-contabilidad096 [class~="text-cyan-900"]{color:#064e3b}
+.atlas-contabilidad096 [class~="border-cyan-100"]{border-color:#d5e3db}
+.atlas-contabilidad096 [class~="border-cyan-200"]{border-color:#cfe7d8}
+.atlas-contabilidad096 [class~="border-cyan-300"]{border-color:#9bcab0}
+.atlas-contabilidad096 [class~="border-cyan-400"]{border-color:#6bb994}
+.atlas-contabilidad096 [class~="border-cyan-500"]{border-color:#047857}
+.atlas-contabilidad096 [class~="hover:bg-cyan-100"]:hover{background-color:#d1fae5}
+.atlas-contabilidad096 [class~="hover:text-cyan-900"]:hover{color:#064e3b}

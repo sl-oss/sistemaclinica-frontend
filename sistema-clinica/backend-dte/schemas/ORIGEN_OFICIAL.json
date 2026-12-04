@@ -1,0 +1,10 @@
+{
+  "fuente": "https://factura.gob.sv/download/3-json-schemas-anexo-al-manual-tecnico-para-la-integracion-tecnologica-del-sistema-de-transmision-contiene-los-json-schemas-por-cada-tipo-de-dte-y-cada-tipo-de-evento-para-su-desarrollo-informatic/?wpdmdl=4399",
+  "fecha_descarga": "2026-11-12",
+  "sha256_zip_mh": "8587a7d679b22f875d1fb37be7a218c6b9ca499caa80a646e6894a4d6116ab64",
+  "archivos": {
+    "fe-nd-v4.json": "3b4ffdd4dded315217c365325135d3aede0a67b84bd051c932698c5e5e0c3ca4",
+    "fe-nc-v4.json": "f663902030a9ef28ddb8cef7d1e93fa286c1852465175e25d524e3fedb5419d2",
+    "fe-fse-v2.json": "21b20ae93f85795db3731ee853504edca9998f7f340defd0b6745659840bc75d"
+  }
+}

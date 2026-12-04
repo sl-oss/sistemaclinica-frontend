@@ -1,0 +1,227 @@
+[
+  {
+    "code": "00",
+    "departmentCode": "00",
+    "name": "Otro"
+  },
+  {
+    "code": "13",
+    "departmentCode": "01",
+    "name": "Ahuachapán Norte"
+  },
+  {
+    "code": "14",
+    "departmentCode": "01",
+    "name": "Ahuachapán Centro"
+  },
+  {
+    "code": "15",
+    "departmentCode": "01",
+    "name": "Ahuachapán Sur"
+  },
+  {
+    "code": "14",
+    "departmentCode": "02",
+    "name": "Santa Ana Norte"
+  },
+  {
+    "code": "15",
+    "departmentCode": "02",
+    "name": "Santa Ana Centro"
+  },
+  {
+    "code": "16",
+    "departmentCode": "02",
+    "name": "Santa Ana Este"
+  },
+  {
+    "code": "17",
+    "departmentCode": "02",
+    "name": "Santa Ana Oeste"
+  },
+  {
+    "code": "17",
+    "departmentCode": "03",
+    "name": "Sonsonate Norte"
+  },
+  {
+    "code": "18",
+    "departmentCode": "03",
+    "name": "Sonsonate Centro"
+  },
+  {
+    "code": "19",
+    "departmentCode": "03",
+    "name": "Sonsonate Este"
+  },
+  {
+    "code": "20",
+    "departmentCode": "03",
+    "name": "Sonsonate Oeste"
+  },
+  {
+    "code": "34",
+    "departmentCode": "04",
+    "name": "Chalatenango Norte"
+  },
+  {
+    "code": "35",
+    "departmentCode": "04",
+    "name": "Chalatenango Centro"
+  },
+  {
+    "code": "36",
+    "departmentCode": "04",
+    "name": "Chalatenango Sur"
+  },
+  {
+    "code": "23",
+    "departmentCode": "05",
+    "name": "La Libertad Norte"
+  },
+  {
+    "code": "24",
+    "departmentCode": "05",
+    "name": "La Libertad Centro"
+  },
+  {
+    "code": "25",
+    "departmentCode": "05",
+    "name": "La Libertad Oeste"
+  },
+  {
+    "code": "26",
+    "departmentCode": "05",
+    "name": "La Libertad Este"
+  },
+  {
+    "code": "27",
+    "departmentCode": "05",
+    "name": "La Libertad Costa"
+  },
+  {
+    "code": "28",
+    "departmentCode": "05",
+    "name": "La Libertad Sur"
+  },
+  {
+    "code": "20",
+    "departmentCode": "06",
+    "name": "San Salvador Norte"
+  },
+  {
+    "code": "21",
+    "departmentCode": "06",
+    "name": "San Salvador Oeste"
+  },
+  {
+    "code": "22",
+    "departmentCode": "06",
+    "name": "San Salvador Este"
+  },
+  {
+    "code": "24",
+    "departmentCode": "06",
+    "name": "San Salvador Sur"
+  },
+  {
+    "code": "17",
+    "departmentCode": "07",
+    "name": "Cuscatlán Norte"
+  },
+  {
+    "code": "18",
+    "departmentCode": "07",
+    "name": "Cuscatlán Sur"
+  },
+  {
+    "code": "23",
+    "departmentCode": "08",
+    "name": "La Paz Oeste"
+  },
+  {
+    "code": "24",
+    "departmentCode": "08",
+    "name": "La Paz Centro"
+  },
+  {
+    "code": "25",
+    "departmentCode": "08",
+    "name": "La Paz Este"
+  },
+  {
+    "code": "10",
+    "departmentCode": "09",
+    "name": "Cabañas Oeste"
+  },
+  {
+    "code": "11",
+    "departmentCode": "09",
+    "name": "Cabañas Este"
+  },
+  {
+    "code": "14",
+    "departmentCode": "10",
+    "name": "San Vicente Norte"
+  },
+  {
+    "code": "15",
+    "departmentCode": "10",
+    "name": "San Vicente Sur"
+  },
+  {
+    "code": "24",
+    "departmentCode": "11",
+    "name": "Usulután Norte"
+  },
+  {
+    "code": "25",
+    "departmentCode": "11",
+    "name": "Usulután Este"
+  },
+  {
+    "code": "26",
+    "departmentCode": "11",
+    "name": "Usulután Oeste"
+  },
+  {
+    "code": "21",
+    "departmentCode": "12",
+    "name": "San Miguel Norte"
+  },
+  {
+    "code": "22",
+    "departmentCode": "12",
+    "name": "San Miguel Centro"
+  },
+  {
+    "code": "23",
+    "departmentCode": "12",
+    "name": "San Miguel Oeste"
+  },
+  {
+    "code": "27",
+    "departmentCode": "13",
+    "name": "Morazán Norte"
+  },
+  {
+    "code": "28",
+    "departmentCode": "13",
+    "name": "Morazán Sur"
+  },
+  {
+    "code": "19",
+    "departmentCode": "14",
+    "name": "La Unión Norte"
+  },
+  {
+    "code": "20",
+    "departmentCode": "14",
+    "name": "La Unión Sur"
+  },
+  {
+    "code": "23",
+    "departmentCode": "06",
+    "name": "San Salvador Centro"
+  }
+]

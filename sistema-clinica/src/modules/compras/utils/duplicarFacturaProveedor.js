@@ -1,0 +1,17 @@
+const copiar=(o,keys)=>Object.fromEntries(keys.filter(k=>o?.[k]!==undefined).map(k=>[k,o[k]]));
+const fechaLocal=()=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/El_Salvador',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`;};
+const impuesto=t=>({...copiar(t,['id','nombre','calculo','importe','porcentaje','tasa','tipo_impuesto','ambito','incluido_precio','tributacion_dte','rol_iva','es_retencion_renta']),metadata:copiar(t?.metadata,['es_retencion_renta'])});
+export function crearBorradorCompraDuplicada(origen,empresaId,fecha=fechaLocal()){
+ if(!empresaId||String(origen?.empresa_id)!==String(empresaId))throw Error('La factura no pertenece a la empresa activa.');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha))throw Error('Fecha del borrador inválida.');
+ const dias=Math.max(0,Math.trunc(Number(origen.dias_credito||0)));const vence=new Date(fecha+'T12:00:00Z');vence.setUTCDate(vence.getUTCDate()+dias);
+ const base=copiar(origen,['tipo_dte','moneda','condicion_operacion','termino_pago_id','termino_pago_nombre','dias_credito','metodo_pago_id','metodo_cobro_id','proveedor_id','proveedor_tipo','proveedor_nombre','proveedor_nombre_comercial','proveedor_nit','proveedor_nrc','proveedor_documento_tipo','proveedor_documento_numero','proveedor_actividad_codigo','proveedor_actividad_descripcion','proveedor_correo','proveedor_telefono','proveedor_departamento','proveedor_municipio','proveedor_direccion','observaciones','subtotal','descuento_total','total_exento','total_no_sujeto','total_gravado','iva_total','iva_retenido','iva_percibido','renta_retenida','monto_total_operacion','total_pagar']);
+ const metadata=copiar(origen.metadata,['termino_pago','termino_pago_nombre','termino_pago_id','dias_credito','metodo_pago_id','metodo_cobro_id','forma_pago_mh','retencion_renta_total']);
+ const lineas=(origen.factura_proveedor_lineas||origen.lineas||[]).slice().sort((a,b)=>Number(a.num_item||0)-Number(b.num_item||0)).map((l,i)=>{
+  const snapshots=(l.impuestos_snapshot||l.metadata?.impuestos_snapshot||[]).map(impuesto);
+  const ids=(l.impuesto_ids||l.metadata?.impuesto_ids||snapshots.map(t=>t.id)).filter(Boolean);
+  return {...copiar(l,['tipo_linea','producto_id','tipo_item','codigo','descripcion','cantidad','unidad_medida_id','unidad_medida_codigo','unidad_medida_nombre','precio_unitario','descuento','descuento_porcentaje','compra','subtotal','venta_gravada','venta_exenta','venta_no_sujeta','no_gravado','total_linea','total','tributacion_dte']),num_item:i+1,impuesto_ids:[...ids],tributos:[...(l.tributos||ids)],impuestos_snapshot:snapshots,metadata:{impuesto_ids:[...ids],impuestos_snapshot:snapshots,...(l.metadata?.destino_importacion==='compra_gasto'?{destino_importacion:'compra_gasto'}:{})}};
+ });
+ if(!lineas.length)throw Error('La factura no tiene conceptos para duplicar.');
+ return {...base,empresa_id:empresaId,id:null,estado:'borrador',estado_documento:'borrador',estado_pago:'pendiente',origen_registro:'manual',fecha_emision:fecha,fecha_vencimiento:vence.toISOString().slice(0,10),dias_credito:dias,total_pagado:0,saldo_pendiente:Number(base.total_pagar||0),pedido_compra_id:null,pedido_numero:null,numero_factura_fisica:'',codigo_generacion:null,numero_control:null,sello_recepcion:null,version_dte:null,ambiente:null,hora_emision:null,total_letras:null,metadata,lineas};
+}

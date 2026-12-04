@@ -1,0 +1,20 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {leerAccesoCredenciales,configurarCredencialesDte} from '../services/emisionDteService';
+const empty={user:'',password:'',signingPassword:'',publicPassword:''};
+export default function CredencialesDteEmpresa({empresaId}){
+ const [status,setStatus]=useState(null),[fields,setFields]=useState(empty),[file,setFile]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');const input=useRef(null),lock=useRef(false);
+ useEffect(()=>{let alive=true;leerAccesoCredenciales(empresaId).then(async s=>{if(!alive)return;setStatus(s);setFields({...empty,user:s.configuradas?'':s.nit||''});if(s.puede_configurar){const current=await configurarCredencialesDte(empresaId);if(alive)setStatus(current);}}).catch(e=>{if(alive)setError(e.message);});return()=>{alive=false;};},[empresaId]);
+ async function save(e){e.preventDefault();if(lock.current)return;lock.current=true;setBusy(true);setError('');setMessage('');try{
+ let certificateBase64;if(file){if(!/\.crt$/i.test(file.name)||file.size>262144||file.size===0)throw Error('Seleccioná un certificado MH .crt de hasta 256 KB');const bytes=new Uint8Array(await file.arrayBuffer());let raw='';for(const byte of bytes)raw+=String.fromCharCode(byte);certificateBase64=btoa(raw);}
+ const result=await configurarCredencialesDte(empresaId,{version:status.revision,...fields,...(certificateBase64?{certificateBase64}:{})});setStatus({...status,...result});setFields(empty);setFile(null);if(input.current)input.current.value='';setMessage('Credenciales cifradas y guardadas. La conexión API se comprobará al transmitir en pruebas.');
+ }catch(e){setError(e.message);}finally{setBusy(false);lock.current=false;}}
+ if(!status?.puede_configurar)return null;
+ return <section className="mt-4 rounded-2xl border border-emerald-100 bg-white p-5"><form onSubmit={save} autoComplete="off"><div className="flex flex-wrap items-center justify-between gap-3 mb-4"><div><p className="text-xs font-bold text-emerald-700">FACTURACIÓN ELECTRÓNICA · PRUEBAS</p><h2 className="text-lg font-bold text-[#052E2B]">Certificado y acceso a Hacienda</h2><p className="text-xs text-slate-500">Solo super owner y owner · NIT {status.nit||'pendiente'} · {status.configuradas?'Configurado':'Sin configurar'}</p></div><button disabled={busy||!status.nit} className="rounded-lg bg-[#047857] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{busy?'Validando y guardando…':'Guardar credenciales'}</button></div>
+ {error&&<p role="alert" className="mb-3 text-sm text-red-700">{error}</p>}{message&&<p role="status" className="mb-3 text-sm text-emerald-700">{message}</p>}
+ <fieldset disabled={busy} className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+ <label className="text-xs text-slate-600">Certificado MH (.crt)<input ref={input} type="file" accept=".crt" required={!status.configuradas} onChange={e=>setFile(e.target.files?.[0]||null)} className="mt-1 block w-full rounded-lg bg-slate-50 p-2"/></label>
+ {[["user","Usuario API","text"],["password","Contraseña API","password"],["signingPassword","Contraseña de llave privada","password"],["publicPassword","Contraseña de llave pública (opcional)","password"]].map(([key,label,type])=><label key={key} className="text-xs text-slate-600">{label}<input type={type} autoComplete="new-password" maxLength={key==='user'?200:2048} required={!status.configuradas&&key!=='publicPassword'} value={fields[key]} onChange={e=>setFields({...fields,[key]:e.target.value})} placeholder={status.configuradas?'Vacío: conservar valor guardado':''} className="mt-1 block w-full rounded-lg border border-slate-200 p-2 text-sm"/></label>)}
+ </fieldset><p className="mt-3 text-xs text-slate-500">El certificado y las contraseñas no se muestran después de guardar. Al reemplazar un certificado, ingresá sus contraseñas si son distintas. Solo ambiente de pruebas (00).</p>
+ {status.actualizado_at&&<p className="mt-2 text-xs text-slate-500">Última actualización: {new Date(status.actualizado_at).toLocaleString()} · versión {status.revision}</p>}
+ </form></section>;
+}

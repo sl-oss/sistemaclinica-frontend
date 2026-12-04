@@ -1,0 +1,103 @@
+/* Solo Ventas: formularios, navegación, documentos, cotizaciones y operaciones. */
+.av091-scope{--av-pri:#047857;--av-ink:#052e2b;--av-line:#d5e3db;color:#16382d;font:14px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;min-width:0}
+.av091-scope *{box-sizing:border-box}
+.av091-scope :is(button,input,select,textarea){font-family:inherit}
+.av091-scope button:disabled{opacity:.45;cursor:not-allowed}
+.av091-scope :is(button,input,select,textarea,summary):focus-visible{outline:3px solid #04785750;outline-offset:2px}
+.av091-nav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#fff;border:1px solid var(--av-line);border-radius:12px;position:relative;z-index:30;margin-bottom:12px}
+.av091-nav>div{position:relative}
+.av091-nav button{font:inherit;font-size:13px;border:0;border-radius:8px;background:transparent;color:#315d49;min-height:40px;padding:8px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.av091-nav button:hover,.av091-nav button[aria-expanded=true],.av091-nav button[aria-current=page]{background:#e8f6ed;color:#047857}
+.av091-nav-menu{position:absolute;top:100%;left:0;min-width:230px;padding:6px;border:1px solid var(--av-line);background:white;border-radius:10px;box-shadow:0 12px 30px #052e2b20}
+.av091-nav-menu button{width:100%;text-align:left}
+.av091-scope .atlas-sale-page>section:first-child,.av091-note>header,.av091-quote-form>section:first-of-type{border:1px solid var(--av-line);background:linear-gradient(110deg,#f0faf5,#fff);border-radius:12px;padding:14px 16px}
+.av091-scope :is(.atlas-sale-page,.av091-quote-form,.av091-note)>:is(header,section):first-of-type h1{font-size:21px;line-height:1.3;letter-spacing:-.4px;color:#052e2b;font-weight:700}
+.av091-scope :is(.atlas-sale-page,.av091-quote-form,.av091-note)>:is(header,section):first-of-type :is(button){min-height:36px;border-radius:8px;font-size:12px;font-weight:600;padding:8px 12px}
+.av091-scope :is(.atlas-sale-page,.av091-quote-form,.av091-note)>:is(header,section):first-of-type button:is([class*=bg-slate-950],[class*=bg-cyan-600],[class*=bg-emerald-700]){background:#047857;color:white}
+.av091-quote-form>section:first-of-type p:first-child{color:#047857;letter-spacing:.18em;font-size:10px}
+.av091-quote-form>section{border-color:var(--av-line);border-radius:12px;box-shadow:none}
+.av091-quote-fields{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(130px,1fr));gap:12px;align-items:start}
+.av091-quote-fields>:first-child:has(>span+div){display:none}
+.av091-quote-fields>*{width:auto!important;min-width:0}
+.av091-quote-fields :is(input,select),.av091-quote-lines input{width:100%;min-width:0;border:1px solid #cbdcd1!important;background:#fff!important;border-radius:7px!important;padding:6px 9px!important;min-height:36px;box-shadow:none!important;font-size:13px}
+.av091-quote-fields button:not(.fixed){min-height:36px;border-radius:7px;font-size:13px}
+.av091-quote-fields .relative>button:first-of-type{border:1px solid #cbdcd1;background:white;padding:6px 9px}
+.av091-quote-fields .relative:has(>div.absolute){z-index:95;isolation:isolate}
+.av091-quote-fields .relative>div.absolute{background:#fff;box-shadow:0 14px 30px #052e2b25;z-index:1004;width:100%;max-height:65vh;overflow:auto}
+.av091-quote-fields .relative>button.fixed{z-index:1002;background:transparent}
+.av091-quote-fields .relative>div.absolute button{width:100%;display:block;text-align:left;padding:9px 12px}
+.av091-quote-more{margin-top:12px;border-top:1px solid #e5eee8;padding-top:10px}
+.av091-quote-more summary{font-size:12px;color:#047857;cursor:pointer}
+.av091-quote-more .av091-quote-fields{padding-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.av091-quote-more .av091-quote-fields>:first-child{display:block}
+.av091-quote-lines{position:relative;isolation:isolate;z-index:1}
+.av091-quote-lines table{width:100%;border-collapse:collapse;table-layout:fixed}
+.av091-quote-lines thead{background:#eaf4ee;color:#476b59}
+.av091-quote-lines th{padding:10px 8px;font-size:10px;text-align:left}
+.av091-quote-lines :is(td,th):first-child{width:28%}
+.av091-quote-lines td{padding:9px 6px;min-width:0!important;width:auto!important;border-bottom:1px solid #edf2ef}
+.av091-quote-lines td:last-child,.av091-quote-lines th:last-child{width:30px}
+.av091-quote-lines td[data-label=Importe]{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.av091-quote-lines button:not(.fixed){font-size:12px}
+.av091-quote-lines>div:last-child>button{background:#e8f6ed;color:#047857;border:1px solid #cfe7d8;min-height:34px;border-radius:7px}
+.av091-quote-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:24px;padding:14px 16px}
+.av091-quote-summary textarea{min-height:72px;border:1px solid #d5e3db;border-radius:7px;padding:8px}
+.av091-quote-summary>div{font-size:12px}
+.av091-quote-summary>div>div:last-child{background:#047857;color:#fff;padding:12px;border-radius:9px;font-size:18px}
+.av091-quote-search{display:flex;align-items:center;border:1px solid #cbd8d1;border-radius:9px;background:#fff;overflow:hidden}
+.av091-quote-search input{flex:1;width:100%;min-width:0;border:0;background:transparent;padding:10px 12px;font-size:13px;min-height:42px}
+.av091-quote-search select{border:0;border-left:1px solid #e1e8e4;padding:8px;max-width:160px;background:#fff;font-size:12px;color:#315d49}
+.av091-new-note{position:relative}
+.av091-new-note summary{list-style:none;cursor:pointer;font-size:12px;font-weight:600;padding:10px;border:1px solid #d3e0d8;border-radius:9px;background:#fff;color:#315748}
+.av091-new-note>div{position:absolute;right:0;top:100%;z-index:70;min-width:210px;padding:6px;background:white;border:1px solid #d5e3db;border-radius:9px;box-shadow:0 12px 25px #052e2b22}
+.atlas-listado088 .al-actions .av091-new-note button{display:block;width:100%;background:#fff;color:#315748;border:0;text-align:left}
+.atlas-listado088 .al-actions .av091-new-note button:hover{background:#e8f6ed}
+.av091-alert{padding:12px;background:#fff1f2;color:#a9213a;border-radius:8px}
+/* Operaciones usa componentes compartidos: el alcance se limita a la vista de Ventas. */
+.av091-scope>div:not(.atlas-listado088):not(.av091-note):not(.av091-quote-form):not(.atlas-sale-page) section{border-color:#d5e3db}
+.av091-scope>div:not(.atlas-listado088):not(.av091-note):not(.av091-quote-form):not(.atlas-sale-page) :is(h1,h2){color:#052e2b}
+.av091-scope>div:not(.atlas-listado088):not(.av091-note):not(.av091-quote-form):not(.atlas-sale-page) thead{background:#eaf4ee;color:#476b59}
+.av091-scope>div:not(.atlas-listado088):not(.av091-note):not(.av091-quote-form):not(.atlas-sale-page) button[class*=bg-slate-950]{background:#047857;color:#fff}
+@media(min-width:641px){.av091-scope .atlas-listado088 .al-table .al-tipo{display:table-cell}}
+@media(max-width:1000px){.av091-quote-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.av091-quote-fields>:nth-child(2){grid-column:1/-1}.av091-quote-lines :is(th,td){padding:8px 4px}.av091-quote-lines input{font-size:12px}}
+@media(max-width:640px){
+ .av091-nav{gap:0;padding:7px}.av091-nav button{padding:8px 10px;font-size:12px;gap:7px}.av091-nav-menu{min-width:205px}.av091-nav>div:last-child .av091-nav-menu{left:auto;right:0}
+ .av091-quote-fields,.av091-quote-more .av091-quote-fields{grid-template-columns:minmax(0,1fr)}.av091-quote-fields>*{grid-column:auto!important}
+ .av091-quote-fields input,.av091-quote-lines input{min-height:42px;font-size:16px}.av091-quote-summary{grid-template-columns:1fr;gap:14px}
+ .av091-quote-lines table,.av091-quote-lines tbody{display:block}.av091-quote-lines thead{display:none}.av091-quote-lines tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;position:relative;border-bottom:1px solid #dce8e0}
+ .av091-quote-lines td{display:block;padding:0!important;width:auto!important;border:0}.av091-quote-lines td:first-child{grid-column:1/-1;padding-right:30px!important}.av091-quote-lines td:last-child{position:absolute;right:9px;top:12px;width:28px!important}.av091-quote-lines td[data-label]:before{content:attr(data-label);display:block;font-size:10px;color:#647e6f;margin-bottom:4px}
+ .av091-quote-lines td[data-label=Importe]{align-self:end;font-size:18px}.av091-quote-lines td button:not(.fixed){min-height:40px}
+ .av091-scope .atlas-listado088 .al-table tr:not(.al-message){grid-template-areas:'fac total actions' 'type date date' 'client client client' 'status status status'}
+ .av091-scope .atlas-listado088 .al-table .al-tipo{display:block;grid-area:type}.av091-quote-search{flex-wrap:wrap}.av091-quote-search select{max-width:none;width:100%;border-left:0;border-top:1px solid #e1e8e4;min-height:40px}
+ .av091-note>header>div:last-child{flex-wrap:wrap}
+}
+.av091-step{display:flex;align-items:center;min-width:0;border:1px solid #cbdcd1;border-radius:7px;overflow:hidden;background:#fff}
+.av091-quote-lines .av091-step input{border:0!important;border-radius:0!important;text-align:center;padding:4px 0!important;min-width:0;appearance:textfield}
+.av091-step input::-webkit-inner-spin-button,.av091-step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.av091-step button{border:0;background:#f3f8f5;color:#315d49;min-width:23px;min-height:36px;flex-shrink:0;padding:0}
+.av091-scope [class*=text-cyan]:not(.at-v087-editor *):not([role=alert]){color:#047857}
+.av091-scope button[class*=bg-cyan]:not(.at-v087-editor *){background:#e8f6ed;color:#047857}
+.av091-scope>div:not(.atlas-listado088):not(.av091-note):not(.av091-quote-form):not(.atlas-sale-page) th{background:#eaf4ee;color:#476b59}
+.av091-scope :is(.fixed[role=dialog],.fixed.inset-0)>div:not(.at-v087-editor *){border-radius:12px}
+@media(max-width:640px){.av091-step button{min-height:42px;min-width:32px}}
+.av091-quote-form>section:nth-of-type(2){padding:14px 16px;background:#fff}
+.av091-scope :is(.atlas-sale-page,.av091-quote-form,.av091-note)>:is(header,section):first-of-type button:not([class*=bg-]){border:1px solid #d3e0d8;background:#fff;color:#315748}
+.av091-quote-fields button:not(.fixed){border:1px solid #cbdcd1;background:#fff;color:#315748;padding:6px 9px}
+.av091-quote-lines td[data-label=Unidad] button:not(.fixed),.av091-quote-lines td[data-label=Impuestos] button:not(.fixed){background:#fff;border:1px solid #cbdcd1;border-radius:7px;padding:6px;min-height:36px;color:#315748;width:100%;text-align:left}
+.av091-scope .fixed.inset-0 :is(h1,h2,h3){color:#052e2b}
+.av091-scope .fixed.inset-0 button[class*=bg-slate-950],.av091-scope .fixed.inset-0 button[class*=bg-cyan-600]{background:#047857;color:#fff}
+.av091-scope .fixed.inset-0 :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:7px;border-color:#cbdcd1}
+@media(max-width:640px){.av091-quote-lines td[data-label=Precio]{grid-column:1}.av091-quote-lines td[data-label=Impuestos]{grid-column:2}.av091-quote-lines td[data-label=Descuento]{grid-column:1}.av091-quote-lines td[data-label=Importe]{grid-column:2}}
+.av091-operation{min-width:0}
+.av091-operation>div>section{border:1px solid #d5e3db;border-radius:12px;box-shadow:none}
+.av091-operation>div>section:first-of-type{background:linear-gradient(110deg,#f0faf5,#fff)}
+.av091-operation h1{font-size:21px;letter-spacing:-.4px;color:#052e2b;font-weight:700}
+.av091-operation :is(input:not([type=checkbox]):not([type=radio]),select){border-color:#cbdcd1;border-radius:7px;min-height:36px;background:#fff}
+.av091-operation :is(button,a)[class*=bg-slate-950],.av091-operation :is(button,a)[class*=bg-cyan-600]{background:#047857;color:#fff;border-radius:8px}
+.av091-operation table{border-collapse:collapse;background:#fff}
+.av091-operation table th{background:#eaf4ee!important;color:#476b59!important;font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #d4e5da;padding-block:11px}
+.av091-operation table td{border-bottom:1px solid #edf2ef}
+.av091-operation table tbody tr:nth-child(even){background:#fbfdfb}
+.av091-operation table tbody tr:hover{background:#edf8f1}
+.av091-operation .overflow-x-auto{max-width:100%;overflow-x:auto;scrollbar-color:#b8d5c5 #f0f7f2}
+@media(max-width:640px){.av091-operation h1{font-size:19px}.av091-operation :is(input:not([type=checkbox]):not([type=radio]),select){font-size:16px;min-height:42px}}

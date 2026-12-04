@@ -1,0 +1,61 @@
+export const ESTADOS_PEDIDO = {
+  borrador: "Borrador",
+  autorizacion_pendiente: "Pendiente de autorización",
+  autorizado: "Autorizado",
+  presupuesto_enviado: "Presupuesto enviado",
+  confirmado: "Orden confirmada",
+  recepcion_parcial: "Recepción parcial",
+  recibido: "Recibido",
+  cancelado: "Cancelado",
+};
+
+export const TERMINOS_PAGO = [
+  { value: "contado", label: "Contado" },
+  { value: "credito_15", label: "Crédito a 15 días" },
+  { value: "credito_30", label: "Crédito a 30 días" },
+  { value: "credito_45", label: "Crédito a 45 días" },
+  { value: "credito_60", label: "Crédito a 60 días" },
+  { value: "personalizado", label: "Personalizado" },
+];
+
+export const EMPTY_PEDIDO = {
+  id: null,
+  numero: "",
+  proveedor_id: null,
+  proveedor_nombre: "",
+  proveedor_correo: "",
+  referencia_proveedor: "",
+  termino_pago: "",
+  termino_pago_id: null,
+  termino_pago_nombre: "",
+  dias_credito: 0,
+  fecha_pedido: new Date().toISOString().slice(0, 10),
+  fecha_entrega_esperada: "",
+  estado: "borrador",
+  moneda: "USD",
+  notas_internas: "",
+  terminos_condiciones: "",
+  lineas: [],
+};
+
+export const EMPTY_PRODUCT_LINE = {
+  tipo_linea: "producto",
+  producto_id: null,
+  producto_nombre: "",
+  descripcion: "",
+  unidad_medida_id: null,
+  unidad_medida_nombre: "",
+  reservado_tipo: null,
+  reservado_id: null,
+  reservado_nombre: "",
+  reservado_origen: null,
+  cantidad: 1,
+  precio_unitario: 0,
+  descuento_porcentaje: 0,
+  impuesto_ids: [],
+  impuestos_snapshot: [],
+  subtotal: 0,
+  descuento_total: 0,
+  impuesto_total: 0,
+  total: 0,
+};

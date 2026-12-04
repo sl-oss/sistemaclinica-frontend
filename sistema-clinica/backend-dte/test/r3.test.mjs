@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {codigosInvalidacion} from '../src/codigos-invalidacion.mjs';
+import {renderDocumento} from '../generated/documento-template.mjs';
+const original={documento:{emisor:{nit:'06140000000001',codEstable:'M001',codPuntoVenta:'P001'}}};
+const actual={configuracion:{perfil:original.documento.emisor},empresa:{configuracion_fiscal:{codEstableMH:'0001',codPuntoVentaMH:'0002'}}};
+test('Códigos MH automáticos desde configuración de la misma empresa/establecimiento',()=>{assert.deepEqual(codigosInvalidacion(original,actual),{codEstableMH:'0001',codPuntoVentaMH:'0002',faltantes:[]});assert(codigosInvalidacion(original,{...actual,configuracion:{perfil:{...actual.configuracion.perfil,nit:'OTRO'}}}).faltantes.length);});
+test('No sustituye códigos MH faltantes por M001/P001 internos; respeta datos originales',()=>{assert.equal(codigosInvalidacion(original).codEstableMH,'');assert.equal(codigosInvalidacion({...original,snapshot:{emisor:{codEstableMH:'0099',codPuntoVentaMH:'0088'}}},actual).codEstableMH,'0099');});
+test('La plantilla de vista previa y PDF marca invalidación y conserva el total original',()=>{const modelo={tipo:'01',titulo:'FACTURA',fiscal:true,id:{ambiente:'00',moneda:'USD'},emisor:{nombre:'Empresa'},receptor:{nombre:'Cliente'},items:[],sums:[],pagos:[],relacionados:[],total:125};assert(!renderDocumento(modelo).includes('DOCUMENTO INVALIDADO'));const html=renderDocumento({...modelo,invalidacion:{codigo:'EVENTO',sello:'SELLO INVALIDACION',fecha:'15/11/2026'}});assert(html.includes('DOCUMENTO INVALIDADO'));assert(html.includes('SELLO INVALIDACION'));assert(html.includes('125.00'));assert.equal(modelo.total,125);});

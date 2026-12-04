@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {autorizarRuta096,exigirTipo096} from '../backend/autorizacion096.mjs';
+const allowed=new Set(['ventas.facturas:ver','ventas.notas:ver']);
+const calls=[];const ctx={base:'https://supabase.invalid',anonKey:'public-test',token:'user-test',fetcher:async(url,options)=>{calls.push({url:String(url),...options});const a=JSON.parse(options.body);return {ok:true,json:async()=>allowed.has(a.p_recurso+':'+a.p_accion)};}};
+await autorizarRuta096(ctx,{method:'GET'},['empresas','e1','facturas','f1','contexto']);
+await assert.rejects(autorizarRuta096(ctx,{method:'POST'},['empresas','e1','facturas','f1','emitir']),e=>e.status===403);
+await assert.rejects(autorizarRuta096(ctx,{method:'POST'},['empresas','e1','credenciales']),e=>e.status===403);
+allowed.add('ventas.notas:transmitir');
+await autorizarRuta096(ctx,{method:'POST'},['empresas','e1','adicionales','preparar']);
+await exigirTipo096(ctx,'e1','05','transmitir');await assert.rejects(exigirTipo096(ctx,'e1','14','transmitir'),e=>e.status===403);
+assert(calls.every(c=>c.headers.Authorization==='Bearer user-test'&&c.headers['Content-Profile']==='erp_core'));
+console.log('OK backend: read-only cannot transmit or configure; NC permission cannot transmit FSE; user JWT is retained.');

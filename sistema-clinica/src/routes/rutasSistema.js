@@ -1,0 +1,15 @@
+export const RUTAS_SISTEMA = {
+  dashboard: "dashboard",
+  usuarios: "usuarios",
+  pacientes: "clientes",
+  citas: "citas",
+  atencion_clinica: "atencionClinica",
+  caja: "Caja Diaria",
+  caja_chica: "Caja Chica",
+  inventario: "items",
+  reportes: "reporte",
+  facturacion: "facturacion",
+  compras: "compras",
+  bancos: "bancos",
+  contabilidad: "contabilidad",
+};

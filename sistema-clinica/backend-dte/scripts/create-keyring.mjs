@@ -1,0 +1,2 @@
+import fs from 'node:fs';import path from 'node:path';import {randomBytes} from 'node:crypto';
+const target=path.resolve(process.argv[2]||'secrets/dte-keyring.json');fs.mkdirSync(path.dirname(target),{recursive:true,mode:0o700});fs.writeFileSync(target,JSON.stringify({active:'k1',keys:{k1:randomBytes(32).toString('base64')}},null,2),{flag:'wx',mode:0o600});console.log('Llavero creado. Resguardalo fuera del repositorio y respaldalo de forma segura.');

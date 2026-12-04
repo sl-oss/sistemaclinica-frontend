@@ -1,0 +1,7 @@
+import {createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
+export class CredentialVault {
+ constructor(keyring){this.keyring=keyring;if(!keyring?.active||!keyring.keys?.[keyring.active])throw Error('Llavero DTE incompleto');for(const [id,key] of Object.entries(keyring.keys)){if(!/^[a-zA-Z0-9_-]{1,64}$/.test(id)||Buffer.from(key,'base64').length!==32)throw Error('Clave maestra DTE inválida');}}
+ aad(empresa,revision){return Buffer.from(JSON.stringify(['atlas-dte',1,'00',empresa,revision]));}
+ seal(empresa,revision,data){const keyId=this.keyring.active,iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',Buffer.from(this.keyring.keys[keyId],'base64'),iv);cipher.setAAD(this.aad(empresa,revision));const ciphertext=Buffer.concat([cipher.update(JSON.stringify(data),'utf8'),cipher.final()]);return {v:1,alg:'A256GCM',keyId,iv:iv.toString('base64'),tag:cipher.getAuthTag().toString('base64'),ciphertext:ciphertext.toString('base64')};}
+ open(empresa,revision,sobre){try{if(sobre.v!==1||sobre.alg!=='A256GCM'||!this.keyring.keys[sobre.keyId])throw Error();const iv=Buffer.from(sobre.iv,'base64'),tag=Buffer.from(sobre.tag,'base64');if(iv.length!==12||tag.length!==16)throw Error();const cipher=createDecipheriv('aes-256-gcm',Buffer.from(this.keyring.keys[sobre.keyId],'base64'),iv);cipher.setAAD(this.aad(empresa,revision));cipher.setAuthTag(tag);return JSON.parse(Buffer.concat([cipher.update(Buffer.from(sobre.ciphertext,'base64')),cipher.final()]).toString('utf8'));}catch{throw Error('No se pudieron descifrar las credenciales de esta empresa');}}
+}

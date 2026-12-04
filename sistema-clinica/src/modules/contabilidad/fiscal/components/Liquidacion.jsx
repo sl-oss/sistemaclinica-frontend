@@ -1,0 +1,2 @@
+import {RENGLONES} from '../utils/calculos';import {money} from '../utils/numeros';
+export default function Liquidacion({totales}){return <div className="fiscal-liquidacion">{RENGLONES.map(([key,label])=><div className={['compras_totales','ventas_totales','debito','credito','pac_renta'].includes(key)?'subtotal':['iva_determinado','total'].includes(key)?'total':''} key={key}><span>{label}</span><b>{money(totales[key])}</b></div>)}</div>;}

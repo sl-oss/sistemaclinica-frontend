@@ -1,0 +1,6 @@
+import SectionCard from "./SectionCard";
+const inputClass = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100";
+export default function ConsultaTab({ expediente, setExpediente }) {
+  const set = (key, value) => setExpediente({ ...expediente, [key]: value });
+  return <div className="grid gap-5"><SectionCard title="Consulta inicial"><div className="grid gap-4 md:grid-cols-2"><label><span className="mb-1.5 block text-xs font-black uppercase text-slate-500">Fecha de apertura</span><input type="date" className={inputClass} value={expediente.fecha_apertura || ""} onChange={(e) => set("fecha_apertura", e.target.value)} /></label><label><span className="mb-1.5 block text-xs font-black uppercase text-slate-500">Quién brinda la información</span><input className={inputClass} value={expediente.quien_brinda_informacion || ""} onChange={(e) => set("quien_brinda_informacion", e.target.value)} /></label><label className="md:col-span-2"><span className="mb-1.5 block text-xs font-black uppercase text-slate-500">Motivo de consulta</span><textarea rows={5} className={inputClass} value={expediente.motivo_consulta || ""} onChange={(e) => set("motivo_consulta", e.target.value)} /></label></div></SectionCard></div>;
+}
